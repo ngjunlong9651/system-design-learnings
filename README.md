@@ -2,6 +2,8 @@
 
 My study notes on system design, condensed from the [System Design Primer](https://github.com/donnemartin/system-design-primer) by Donne Martin and mapped to AWS services. Written to prepare for a system design round in a cloud / forward deployed engineer interview loop.
 
+Companion repo: [Cloud Computing Learnings](https://github.com/ngjunlong9651/cloud-computing-learnings) maps these ideas onto AWS services, explained the same way.
+
 ## Contents
 | File | What it covers |
 |---|---|
