@@ -1,0 +1,14 @@
+<section id="availability">
+<div class="head">
+<p class="eyebrow">02 · Availability patterns</p>
+<h2>Fail-over and replication keep a service up when a box dies</h2>
+</div>
+<div class="cols">
+<div class="card" style="--i:0"><h3>Active-passive</h3><p class="txt">A standby takes over the active’s IP when heartbeats stop. Downtime depends on whether the standby is hot or cold.</p><p class="aws">AWS: RDS Multi-AZ standby</p></div>
+<div class="card" style="--i:1"><h3>Active-active</h3><p class="txt">Both servers take traffic and share the load. Clients or DNS must know both.</p><p class="aws">AWS: ALB across AZs, Route 53 multi-region</p></div>
+<div class="card blue" style="--i:2"><h3>Replication</h3><p class="txt">Master-slave or master-master copies of the data. Watch for lost writes on fail-over and replication lag.</p><p class="aws">AWS: Aurora replicas, DynamoDB global tables</p></div>
+</div>
+<p class="lede">Downside the primer flags: fail-over adds hardware and complexity, and data written but not yet replicated can be lost.</p>
+<p class="foot">From the primer’s “Availability patterns”. AWS mapping is mine.</p>
+<aside>In an interview, name the failure first: what happens if this box dies? Then pick active-passive for a database and active-active for stateless web tiers. Mention replication lag when reads go to replicas.</aside>
+</section>

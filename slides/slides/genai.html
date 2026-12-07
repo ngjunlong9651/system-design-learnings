@@ -1,0 +1,25 @@
+<section id="genai">
+<div class="head">
+<p class="eyebrow">03 · Worked design 3 · not in the primer</p>
+<h2>A bank’s document assistant on AWS: same blocks, plus retrieval and guardrails</h2>
+</div>
+<div class="flow" style="flex-wrap:wrap; row-gap:20px">
+<div class="box" style="--i:0"><p class="t">Docs in S3</p><p class="s">KMS-encrypted</p></div><p class="arrow">→</p>
+<div class="box" style="--i:1"><p class="t">Ingest</p><p class="s">Lambda / Glue</p></div><p class="arrow">→</p>
+<div class="box" style="--i:2"><p class="t">Chunk + embed</p><p class="s">Bedrock embeddings</p></div><p class="arrow">→</p>
+<div class="box hot" style="--i:3"><p class="t">Vector index</p><p class="s">OpenSearch / Knowledge Bases</p></div>
+</div>
+<div class="flow" style="flex-wrap:wrap; row-gap:20px">
+<div class="box" style="--i:4"><p class="t">User</p><p class="s">SSO</p></div><p class="arrow">→</p>
+<div class="box" style="--i:5"><p class="t">API Gateway</p><p class="s">auth, throttling</p></div><p class="arrow">→</p>
+<div class="box" style="--i:6"><p class="t">Orchestrator</p><p class="s">Lambda / ECS</p></div><p class="arrow">→</p>
+<div class="box hot" style="--i:7"><p class="t">Retrieve + LLM</p><p class="s">Bedrock + Guardrails</p></div>
+</div>
+<div class="cols">
+<div class="card" style="--i:8"><h3>Access control</h3><p class="txt">Filter retrieval by the user’s document permissions, not just the prompt.</p></div>
+<div class="card" style="--i:9"><h3>Evals</h3><p class="txt">Golden question set, retrieval recall, faithfulness; gate releases in CI.</p></div>
+<div class="card blue" style="--i:10"><h3>Ops and cost</h3><p class="txt">VPC endpoints, CloudWatch traces, cache answers, pick the smallest model that passes evals.</p></div>
+</div>
+<p class="foot">My design for the FDE loop, built from the primer’s blocks. See AWS Prescriptive Guidance on RAG for the reference options.</p>
+<aside>Expect a customer-shaped GenAI question in the FDE loop. Walk it with the same four steps: users and documents, scale of queries and corpus, then the two pipelines, then the hard parts: permissions, hallucination, latency and cost. Agent extension: the orchestrator calls internal APIs through tools, with human approval before any write and every step traced.</aside>
+</section>

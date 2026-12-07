@@ -1,0 +1,19 @@
+<section id="cachewhere">
+<div class="head">
+<p class="eyebrow">02 · Caching: where and what</p>
+<h2>Cache at every layer, and cache objects rather than raw queries</h2>
+</div>
+<div class="flow" style="flex-wrap:wrap">
+<div class="box" style="--i:0"><p class="t">Client</p><p class="s">browser, app</p></div><p class="arrow">→</p>
+<div class="box" style="--i:1"><p class="t">CDN</p><p class="s">CloudFront</p></div><p class="arrow">→</p>
+<div class="box" style="--i:2"><p class="t">Web server</p><p class="s">reverse proxy</p></div><p class="arrow">→</p>
+<div class="box hot" style="--i:3"><p class="t">Application</p><p class="s">ElastiCache</p></div><p class="arrow">→</p>
+<div class="box" style="--i:4"><p class="t">Database</p><p class="s">buffer cache</p></div>
+</div>
+<div class="cols two">
+<div class="card" style="--i:5"><h3>Query-level caching</h3><p class="txt">Hash the query as the key. Hard to invalidate: one changed cell means dropping every cached query that touched it.</p></div>
+<div class="card blue" style="--i:6"><h3>Object-level caching</h3><p class="txt">Cache assembled objects: user sessions, rendered pages, activity streams, user graph data. Drop the object when its data changes.</p></div>
+</div>
+<p class="foot">From the primer’s “Cache”. AWS labels are mine.</p>
+<aside>Application caches such as Redis or Memcached sit between the app and the database and hold data in RAM, so they are much faster than the database. RAM is limited, so you need an eviction policy such as least recently used. Redis adds persistence and structures like sorted sets.</aside>
+</section>

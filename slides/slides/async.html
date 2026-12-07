@@ -1,0 +1,14 @@
+<section id="async">
+<div class="head">
+<p class="eyebrow">02 · Asynchronism</p>
+<h2>Queues take slow work out of the request path</h2>
+</div>
+<div class="cols">
+<div class="card" style="--i:0"><h3>Message queues</h3><p class="txt">Producer publishes a job; a consumer picks it up later. The user gets a fast reply and sees the result when it is ready.</p><p class="aws">AWS: SQS, SNS fan-out, EventBridge</p></div>
+<div class="card" style="--i:1"><h3>Task queues</h3><p class="txt">Workers run heavy jobs and return results: thumbnails, reports, model inference.</p><p class="aws">AWS: SQS + Lambda or ECS workers, Step Functions</p></div>
+<div class="card blue" style="--i:2"><h3>Back pressure</h3><p class="txt">When the queue is full, reject new work with “busy, try later” (HTTP 503) and let clients back off exponentially.</p><p class="aws">AWS: API Gateway throttling, SQS depth alarms</p></div>
+</div>
+<p class="lede">Cost: more moving parts, and work that is not instant. For cheap, real-time calls, a queue only adds delay.</p>
+<p class="foot">From the primer’s “Asynchronism”. AWS mapping is mine.</p>
+<aside>The primer’s photo example: client uploads, app server puts a job on SQS, a worker on EC2 or Lambda makes the thumbnail, updates the database and stores the thumbnail in S3. For streams with ordering and replay, mention Kinesis or MSK instead of SQS.</aside>
+</section>

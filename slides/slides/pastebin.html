@@ -1,0 +1,19 @@
+<section id="pastebin" class="dark">
+<div class="head">
+<p class="eyebrow">03 · Worked design 1</p>
+<h2>Pastebin or a URL shortener: read-heavy, simple, a classic warm-up</h2>
+</div>
+<div class="flow">
+<div class="box" style="--i:0"><p class="t">Client</p></div><p class="arrow" style="color:#F2A774">→</p>
+<div class="box" style="--i:1"><p class="t">Web server</p><p class="s">reverse proxy</p></div><p class="arrow" style="color:#F2A774">→</p>
+<div class="box" style="--i:2"><p class="t">Write API / Read API</p><p class="s">ECS or Lambda</p></div><p class="arrow" style="color:#F2A774">→</p>
+<div class="box hot" style="--i:3"><p class="t">SQL (links) + object store (text)</p><p class="s">Aurora + S3</p></div>
+</div>
+<div class="cols">
+<div class="card" style="--i:4"><h3>Short link</h3><p class="txt">MD5 of IP + timestamp, Base62-encode, keep the first 7 characters. 62^7 ≈ 3.5 trillion links.</p></div>
+<div class="card" style="--i:5"><h3>Data model</h3><p class="txt">pastes(shortlink PK, expiration, created_at, paste_path). Index on shortlink and created_at.</p></div>
+<div class="card" style="--i:6"><h3>Scale</h3><p class="txt">10:1 reads: cache hot pastes, add read replicas, CDN for content. Analytics from logs, not real time.</p></div>
+</div>
+<p class="foot">From the primer’s Pastebin solution. AWS labels and the 62^7 figure are mine.</p>
+<aside>Numbers: 4 writes and 40 reads a second on average, 12.7 GB a month. On a hash collision, retry with a new timestamp or check the database first. Expired pastes can be deleted by a scheduled job. Say why SQL: relations are simple, volume is small, and a single primary with replicas is enough.</aside>
+</section>

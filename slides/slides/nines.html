@@ -1,0 +1,14 @@
+<section id="nines">
+<div class="head">
+<p class="eyebrow">01 · Availability in numbers</p>
+<h2>Each extra nine cuts allowed downtime by ten</h2>
+</div>
+<div class="cols">
+<div class="card" style="--i:0"><p class="big">8h 46m</p><h3>99.9% · three nines</h3><p class="txt">Downtime a year. About 43 minutes a month.</p></div>
+<div class="card" style="--i:1"><p class="big">52m 36s</p><h3>99.99% · four nines</h3><p class="txt">Downtime a year. About 4 minutes a month.</p></div>
+<div class="card blue" style="--i:2"><h3>Sequence vs parallel</h3><p class="mono">A × B<br>99.9% × 99.9% = 99.8%</p><p class="mono">1 − (1−A)(1−B)<br>two 99.9% in parallel = 99.9999%</p></div>
+</div>
+<p class="lede">So every component you chain lowers availability; every redundant copy raises it. That is the argument for multi-AZ.</p>
+<p class="foot">Figures from the primer’s “Availability in numbers”.</p>
+<aside>Use this when the interviewer asks for an SLA. Chaining five services that are each 99.9% leaves you around 99.5%. Redundancy across availability zones is how you buy the nines back.</aside>
+</section>

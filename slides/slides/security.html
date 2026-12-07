@@ -1,0 +1,14 @@
+<section id="security">
+<div class="head">
+<p class="eyebrow">02 · Security</p>
+<h2>Encrypt everything, trust no input, grant the least access</h2>
+</div>
+<div class="cols">
+<div class="card" style="--i:0"><h3>Encrypt</h3><p class="txt">In transit and at rest.</p><p class="aws">AWS: TLS on ALB/CloudFront, KMS keys</p></div>
+<div class="card" style="--i:1"><h3>Sanitize input</h3><p class="txt">Prevent XSS and SQL injection; use parameterised queries.</p><p class="aws">AWS: AWS WAF</p></div>
+<div class="card blue" style="--i:2"><h3>Least privilege</h3><p class="txt">Every component gets only the access it needs.</p><p class="aws">AWS: IAM roles, scoped policies</p></div>
+</div>
+<div class="card" style="--i:3"><h3>Network isolation (from the primer’s AWS walk-through)</h3><p class="txt">Public subnet only for what must face the internet; everything else in private subnets; open only the ports each component needs. For a bank, add VPC endpoints or PrivateLink so traffic to AWS services never crosses the internet.</p></div>
+<p class="foot">From the primer’s “Security” and its AWS scaling solution. AWS mapping and the bank note are mine.</p>
+<aside>For an FDE at a regulated customer, security is often the first question, not the last. Have a ready sentence: private subnets, VPC endpoints, KMS with customer-managed keys, IAM roles per service, CloudTrail for audit.</aside>
+</section>

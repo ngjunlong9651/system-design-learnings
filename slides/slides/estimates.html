@@ -1,0 +1,22 @@
+<section id="estimates">
+<div class="head">
+<p class="eyebrow">01 · Back of the envelope</p>
+<h2>One conversion turns monthly volume into requests per second</h2>
+</div>
+<div class="cols two" style="align-items:start">
+<div class="card" style="--i:0"><h3>The conversion guide</h3>
+<table>
+<tr><th style="width:55%">Per second</th><th>Per month</th></tr>
+<tr><td>1 second</td><td>~2.5 million seconds</td></tr>
+<tr><td>1 request</td><td>2.5 million</td></tr>
+<tr><td>40 requests</td><td>100 million</td></tr>
+<tr><td>400 requests</td><td>1 billion</td></tr>
+</table></div>
+<div class="card blue" style="--i:1"><h3>Worked: Pastebin</h3>
+<p class="txt">10M writes and 100M reads a month, about 1.27 KB per paste.</p>
+<p class="mono">≈ 4 writes/s · 40 reads/s<br>12.7 GB new data / month<br>≈ 450 GB in 3 years<br>360M short links in 3 years</p>
+</div>
+</div>
+<p class="foot">Numbers from the primer’s Pastebin solution and its handy conversion guide.</p>
+<aside>Say the arithmetic out loud: 10 million writes a month divided by 2.5 million seconds is 4 a second. Peak is usually a few times the average, so say "about 4 average, plan for 10 to 20 at peak." Storage over 3 years tells you whether one database box is enough.</aside>
+</section>

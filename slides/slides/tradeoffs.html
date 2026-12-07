@@ -1,0 +1,19 @@
+<section id="tradeoffs" class="dark">
+<div class="head">
+<p class="eyebrow">04 · Say it out loud</p>
+<h2>Every choice is a trade-off: name both sides</h2>
+</div>
+<table style="font-size:27px">
+<tr><th style="width:30%">Choice</th><th style="width:35%">You gain</th><th>You pay</th></tr>
+<tr><td>Cache</td><td>Latency, DB load</td><td>Staleness, invalidation</td></tr>
+<tr><td>Read replicas</td><td>Read throughput</td><td>Replication lag</td></tr>
+<tr><td>Sharding</td><td>Write throughput, size</td><td>Joins, hot keys, rebalancing</td></tr>
+<tr><td>NoSQL</td><td>Scale, flexible schema</td><td>Joins, ad hoc queries</td></tr>
+<tr><td>Queue</td><td>Smooth spikes, fast replies</td><td>Delay, more parts</td></tr>
+<tr><td>Microservices</td><td>Independent deploys</td><td>Ops and network cost</td></tr>
+<tr><td>Eventual consistency</td><td>Availability</td><td>Stale reads</td></tr>
+</table>
+<p class="callout">Template: “I’d use X because of Y in our numbers. The cost is Z, which is fine here because W.”</p>
+<p class="foot">Summary of trade-offs across the primer’s topics.</p>
+<aside>Interviewers score the reasoning, not the box. Tie each choice to a number from Step 1, for example "reads are 10 to 1, so a cache pays off." When unsure, say what you would measure to decide.</aside>
+</section>

@@ -1,0 +1,13 @@
+<section id="comms">
+<div class="head">
+<p class="eyebrow">02 · Communication</p>
+<h2>REST for the outside world, RPC inside, TCP unless speed beats delivery</h2>
+</div>
+<div class="cols two">
+<div class="card" style="--i:0"><h3>TCP vs UDP</h3><p class="txt">TCP: ordered, error-checked, guaranteed delivery; slower. Use for web, databases, SSH, email.</p><p class="txt">UDP: no delivery guarantee, lower latency. Use for live video, VoIP, games, DNS.</p></div>
+<div class="card blue" style="--i:1"><h3>REST vs RPC</h3><p class="txt">REST: resources and HTTP verbs, stateless, cacheable; best for public APIs.</p><p class="txt">RPC: call a remote function as if local; best for internal, high-performance service calls.</p></div>
+</div>
+<p class="aws">AWS: API Gateway (REST, HTTP, WebSocket) · ALB with gRPC · App Mesh or VPC Lattice for service-to-service</p>
+<p class="foot">From the primer’s “Communication”. AWS mapping is mine.</p>
+<aside>REST downsides from the primer: hard to express actions that are not resource updates, and nested data can need many round trips. RPC downsides: tight coupling between client and server, and harder to cache. Many teams use REST at the edge and gRPC between services.</aside>
+</section>

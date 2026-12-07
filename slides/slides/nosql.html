@@ -1,0 +1,18 @@
+<section id="nosql">
+<div class="head">
+<p class="eyebrow">02 · NoSQL</p>
+<h2>Four NoSQL shapes, and when SQL is still the right call</h2>
+</div>
+<div class="cols four">
+<div class="card" style="--i:0"><h3>Key-value</h3><p class="txt">O(1) reads and writes by key. Simple, fast.</p><p class="aws">DynamoDB, ElastiCache</p></div>
+<div class="card" style="--i:1"><h3>Document</h3><p class="txt">JSON documents, queried by their contents.</p><p class="aws">DynamoDB, DocumentDB</p></div>
+<div class="card" style="--i:2"><h3>Wide column</h3><p class="txt">Rows of column families; huge write volume.</p><p class="aws">Keyspaces (Cassandra)</p></div>
+<div class="card" style="--i:3"><h3>Graph</h3><p class="txt">Nodes and edges; many-to-many links.</p><p class="aws">Neptune</p></div>
+</div>
+<div class="cols two">
+<div class="card blue" style="--i:4"><h3>Pick SQL for</h3><p class="txt">Structured data, strict schema, relations, complex joins, transactions, clear patterns for scaling.</p></div>
+<div class="card blue" style="--i:5"><h3>Pick NoSQL for</h3><p class="txt">Semi-structured data, dynamic schema, no complex joins, very high throughput for IOPS, TB or PB of data.</p></div>
+</div>
+<p class="foot">From the primer’s “NoSQL” and “SQL or NoSQL”. AWS mapping is mine.</p>
+<aside>NoSQL usually means BASE: basically available, soft state, eventually consistent. Good NoSQL fits from the primer: clickstream and logs, leaderboards, shopping carts, frequently accessed hot tables, metadata and lookup tables. With DynamoDB, design the partition key around the access pattern first.</aside>
+</section>

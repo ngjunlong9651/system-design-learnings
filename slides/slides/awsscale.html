@@ -1,0 +1,17 @@
+<section id="awsscale">
+<div class="head">
+<p class="eyebrow">03 · Worked design 2</p>
+<h2>Scaling on AWS from one box to millions, one bottleneck at a time</h2>
+</div>
+<table style="font-size:26px">
+<tr><th style="width:15%">Stage</th><th style="width:38%">Bottleneck found</th><th>Fix</th></tr>
+<tr><td>1 box</td><td>Start simple</td><td>One EC2 with web + MySQL; Elastic IP; Route 53</td></tr>
+<tr><td>Users+</td><td>DB eats memory, files fill the disk</td><td>Static files to S3; MySQL to RDS; VPC with private subnet</td></tr>
+<tr><td>Users++</td><td>Web server overloads at peak</td><td>ELB, many web servers across AZs, CloudFront, split web and app tiers</td></tr>
+<tr><td>Users+++</td><td>Reads 100:1 slow the DB</td><td>ElastiCache for hot data and sessions; read replicas</td></tr>
+<tr><td>Users++++</td><td>Traffic follows office hours</td><td>Autoscaling groups on CloudWatch metrics; automate ops</td></tr>
+<tr><td>Users+++++</td><td>400 writes/s, 40k reads/s, 1 TB/month</td><td>Shard or federate SQL, DynamoDB, Redshift for history, SQS + workers</td></tr>
+</table>
+<p class="foot">From the primer’s “Design a system that scales to millions of users on AWS”.</p>
+<aside>This is the single most useful primer solution for an AWS loop. The pattern to say out loud: benchmark and profile, find the bottleneck, apply the smallest fix, repeat. Final constraints: 10 million users, 1 billion writes and 100 billion reads a month.</aside>
+</section>

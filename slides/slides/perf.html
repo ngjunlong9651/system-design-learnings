@@ -1,0 +1,12 @@
+<section id="perf" class="dark">
+<div class="head">
+<p class="eyebrow">02 · First trade-offs</p>
+<h2>Know which problem you have before you fix it</h2>
+</div>
+<div class="cols two">
+<div class="card" style="--i:0"><h3>Performance vs scalability</h3><p class="txt">Performance problem: the system is slow for a single user.</p><p class="txt">Scalability problem: it is fast for one user but slow under heavy load. A scalable service gets more throughput in proportion to the resources you add.</p></div>
+<div class="card" style="--i:1"><h3>Latency vs throughput</h3><p class="txt">Latency: the time to do one action. Throughput: the number of actions per unit of time.</p><p class="txt">Aim for maximal throughput with acceptable latency. Quote both as p50 and p99.</p></div>
+</div>
+<p class="foot">From the primer’s “Performance vs scalability” and “Latency vs throughput”. The p50/p99 note is mine.</p>
+<aside>A good opening move in Step 4 is to say which one you are solving. Adding servers fixes scalability, not a slow query. For throughput, say a number in requests per second; for latency, say the p99 target.</aside>
+</section>

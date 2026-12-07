@@ -1,0 +1,14 @@
+<section id="applayer">
+<div class="head">
+<p class="eyebrow">02 · Application layer</p>
+<h2>Split web and app tiers so each scales on its own</h2>
+</div>
+<div class="cols">
+<div class="card" style="--i:0"><h3>Separate tiers</h3><p class="txt">Web servers handle connections; app servers run the logic. Add read API servers without adding write API servers.</p><p class="aws">AWS: ECS / EKS services, Lambda</p></div>
+<div class="card" style="--i:1"><h3>Microservices</h3><p class="txt">Small services you deploy independently, each running one process with a clear interface.</p><p class="aws">AWS: ECS on Fargate, EKS</p></div>
+<div class="card blue" style="--i:2"><h3>Service discovery</h3><p class="txt">Services find each other by name and health checks, not hard-coded addresses.</p><p class="aws">AWS: Cloud Map, ECS Service Connect</p></div>
+</div>
+<p class="lede">The cost the primer names: more moving parts to deploy and operate, so only split when a team or scaling need forces it.</p>
+<p class="foot">From the primer’s “Application layer”. AWS mapping is mine.</p>
+<aside>Good line for an FDE: start as a modular monolith on one service, split out the part with a different scaling or ownership need. Lambda fits spiky, short work; containers fit steady or long-running work.</aside>
+</section>

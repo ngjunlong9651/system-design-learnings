@@ -1,0 +1,16 @@
+<section id="cacheupdate">
+<div class="head">
+<p class="eyebrow">02 · Caching: when to update</p>
+<h2>Four update strategies, each trading freshness for speed</h2>
+</div>
+<table style="font-size:27px">
+<tr><th style="width:20%">Strategy</th><th style="width:44%">How it works</th><th>Watch out for</th></tr>
+<tr><td>Cache-aside</td><td>App checks cache; on a miss, reads the DB and fills the cache</td><td>Each miss costs 3 trips; data can go stale</td></tr>
+<tr><td>Write-through</td><td>App writes to the cache; cache writes to the DB at once</td><td>Slow writes; caches data nobody reads</td></tr>
+<tr><td>Write-behind</td><td>App writes to the cache; DB is updated later, async</td><td>Data loss if the cache dies first</td></tr>
+<tr><td>Refresh-ahead</td><td>Cache refreshes hot entries before they expire</td><td>Wasted work if it guesses wrong</td></tr>
+</table>
+<p class="lede">Default answer: cache-aside with a TTL, plus deleting the key on write. Name the staleness you accept.</p>
+<p class="foot">From the primer’s “When to update the cache”.</p>
+<aside>Cache-aside is lazy loading: only requested data is cached. Memcached is usually used this way. Write-through suits data that must be read right after it is written. If asked about thundering herds, mention request coalescing or a short lock on refill.</aside>
+</section>

@@ -1,0 +1,14 @@
+<section id="lb">
+<div class="head">
+<p class="eyebrow">02 · Load balancers and reverse proxies</p>
+<h2>Spread requests over many servers and hide them behind one door</h2>
+</div>
+<div class="cols">
+<div class="card" style="--i:0"><h3>Layer 4</h3><p class="txt">Routes on IPs and ports, without reading the packet. Fast and simple.</p><p class="aws">AWS: Network Load Balancer</p></div>
+<div class="card" style="--i:1"><h3>Layer 7</h3><p class="txt">Reads headers, path and cookies. Can send /video to one pool and /billing to another. Terminates TLS.</p><p class="aws">AWS: Application Load Balancer, API Gateway</p></div>
+<div class="card blue" style="--i:2"><h3>Reverse proxy</h3><p class="txt">One public face for one or many servers. Adds security, TLS, compression and caching. Useful even with one server.</p><p class="aws">AWS: CloudFront, ALB; or NGINX on EC2</p></div>
+</div>
+<p class="lede">Horizontal scaling needs stateless web servers: move sessions to a shared store such as a cache or database.</p>
+<p class="foot">From the primer’s “Load balancer” and “Reverse proxy”. AWS mapping is mine.</p>
+<aside>Primer warnings: the load balancer can become a bottleneck or single point of failure, so run more than one (managed ELB already does). Routing methods: random, least loaded, session or cookie, round robin, layer 4, layer 7.</aside>
+</section>

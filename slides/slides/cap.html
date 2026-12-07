@@ -1,0 +1,13 @@
+<section id="cap">
+<div class="head">
+<p class="eyebrow">02 · CAP and consistency</p>
+<h2>Networks partition, so you choose consistency or availability</h2>
+</div>
+<div class="cols">
+<div class="card" style="--i:0"><h3>Weak</h3><p class="txt">After a write, reads may or may not see it. Best effort.</p><p class="txt">Fits: video calls, live games, memcached.</p><p class="aws">AWS: ElastiCache (Memcached)</p></div>
+<div class="card" style="--i:1"><h3>Eventual</h3><p class="txt">Reads see the write within milliseconds; data is replicated asynchronously.</p><p class="txt">Fits: DNS, email, highly available systems (AP).</p><p class="aws">AWS: DynamoDB default reads, S3 replication</p></div>
+<div class="card blue" style="--i:2"><h3>Strong</h3><p class="txt">Reads see the write at once; data is replicated synchronously.</p><p class="txt">Fits: file systems, RDBMSes, transactions (CP).</p><p class="aws">AWS: Aurora / RDS, DynamoDB strongly consistent reads</p></div>
+</div>
+<p class="foot">Patterns from the primer’s “Availability vs consistency”. AWS mapping is mine; check service docs for exact guarantees.</p>
+<aside>CAP: in a distributed system you can have only two of consistency, availability and partition tolerance, and partitions will happen. So the real choice is CP (wait or error until consistent) or AP (answer with possibly stale data). Payments and balances want CP; feeds and counts can be AP.</aside>
+</section>

@@ -1,0 +1,17 @@
+<section id="rdbms">
+<div class="head">
+<p class="eyebrow">02 · Scaling a relational database</p>
+<h2>Five ways to scale SQL, roughly in the order you try them</h2>
+</div>
+<table style="font-size:27px">
+<tr><th style="width:21%">Technique</th><th style="width:44%">What it does</th><th>Cost</th></tr>
+<tr><td>SQL tuning</td><td>Indexes, smaller columns, fix slow queries</td><td>Cheapest; benchmark and profile first</td></tr>
+<tr><td>Replication</td><td>Read replicas take reads off the primary</td><td>Replication lag; fail-over logic</td></tr>
+<tr><td>Federation</td><td>Split by function: users, products, forums</td><td>Joins across databases get hard</td></tr>
+<tr><td>Sharding</td><td>Split one table by key across databases</td><td>Hot shards, rebalancing, complex joins</td></tr>
+<tr><td>Denormalization</td><td>Store redundant copies to avoid joins</td><td>Faster reads, slower and riskier writes</td></tr>
+</table>
+<p class="aws">AWS: RDS / Aurora · Aurora read replicas (up to 15) · Aurora Limitless or app-level sharding</p>
+<p class="foot">Techniques from the primer’s “Relational database management system”. AWS mapping is mine; check current Aurora limits.</p>
+<aside>ACID: atomicity, consistency, isolation, durability. Say why you keep SQL first: relations, transactions, a fixed schema. Only move to sharding after replicas and caching stop being enough; pick a shard key with even spread, for example user id hashed.</aside>
+</section>
