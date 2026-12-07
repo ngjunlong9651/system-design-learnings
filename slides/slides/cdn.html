@@ -1,0 +1,15 @@
+<section id="cdn">
+<div class="head">
+<p class="eyebrow">03 · Topics · CDN</p>
+<h2>A CDN serves static files from servers close to the user</h2>
+</div>
+<p class="lede">A globally distributed network of proxy servers. Users get HTML, CSS, JS, photos and videos from a nearby location, and your servers skip every request the CDN answers.</p>
+<div class="cols two">
+<div class="card" style="--i:0"><h3>Push CDN</h3><p class="txt">You upload content whenever it changes and rewrite URLs to the CDN. Fits small traffic or content that rarely changes.</p></div>
+<div class="card blue" style="--i:1"><h3>Pull CDN</h3><p class="txt">The CDN fetches from your server on the first request and caches it until the TTL. First request is slower. Fits heavy traffic.</p></div>
+</div>
+<p class="lede">Downsides: cost at high traffic, stale content until the TTL expires, and static URLs must change to point at the CDN.</p>
+<p class="aws">AWS: CloudFront, with S3 or a load balancer as the origin</p>
+<p class="foot">From the primer’s “Content delivery network”.</p>
+<aside>In almost every web design, putting static assets on a CDN is a free win to mention in Step 2. Say pull for a busy site, and name the staleness trade-off: “If an image changes, users may see the old one until the TTL expires, or we version the file name.”</aside>
+</section>

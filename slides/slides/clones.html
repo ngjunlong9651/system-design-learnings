@@ -1,0 +1,18 @@
+<section id="clones">
+<div class="head">
+<p class="eyebrow">01 · Foundations · article part 1: clones</p>
+<h2>Scaling out only works if every server is an identical, stateless clone</h2>
+</div>
+<div class="flow">
+<div class="box" style="--i:0"><p class="t">Users</p></div><p class="arrow">→</p>
+<div class="box" style="--i:1"><p class="t">Load balancer</p></div><p class="arrow">→</p>
+<div class="box" style="--i:2"><p class="t">Server A · B · C</p><p class="s">same code, no user data</p></div><p class="arrow">→</p>
+<div class="box hot" style="--i:3"><p class="t">Shared session store</p><p class="s">Redis or a database</p></div>
+</div>
+<div class="cols two">
+<div class="card" style="--i:4"><h3>The rule</h3><p class="txt">A user can land on any server, so no server may keep sessions, uploads or profile pictures locally. Put them in a central store all servers can reach.</p></div>
+<div class="card blue" style="--i:5"><h3>Why it matters</h3><p class="txt">Now you can add or remove servers freely, and a crashed server loses nothing. Deploy the same image to every server.</p></div>
+</div>
+<p class="foot">From “Scalability for Dummies, part 1: Clones”, linked from the primer’s start-here section.</p>
+<aside>Stateless is the key word interviewers listen for. If someone asks “what happens to a logged-in user when a server dies?”, the answer is: nothing, because the session lives in the shared store, not on that server.</aside>
+</section>

@@ -1,0 +1,20 @@
+<section id="dns">
+<div class="head">
+<p class="eyebrow">03 · Topics · DNS</p>
+<h2>DNS turns a name into an IP address, and can steer traffic while doing it</h2>
+</div>
+<div class="cols two" style="align-items:start">
+<div class="card" style="--i:0"><h3>Records to know</h3>
+<table style="font-size:26px">
+<tr><th style="width:28%">Record</th><th>What it does</th></tr>
+<tr><td>A</td><td>Name → IP address</td></tr>
+<tr><td>CNAME</td><td>Name → another name</td></tr>
+<tr><td>NS</td><td>Which DNS servers answer for the domain</td></tr>
+<tr><td>MX</td><td>Which mail servers accept email</td></tr>
+</table></div>
+<div class="card blue" style="--i:1"><h3>Routing it can do</h3><p class="txt">Weighted round robin: keep traffic off servers under maintenance, balance clusters of different size, A/B test.</p><p class="txt">Latency-based and geolocation-based: send users to the nearest region.</p><p class="aws">AWS: Route 53</p></div>
+</div>
+<p class="lede">Downsides: each lookup adds a small delay (softened by caching), and changes spread slowly because results are cached for their TTL.</p>
+<p class="foot">From the primer’s “Domain name system”.</p>
+<aside>Results are cached by browsers and the operating system for a time to live, the TTL. That is why a DNS change can take a while to reach everyone, and why DNS alone is a slow fail-over mechanism.</aside>
+</section>

@@ -1,0 +1,17 @@
+<section id="capdef">
+<div class="head">
+<p class="eyebrow">02 · CAP theorem</p>
+<h2>A distributed system can guarantee only two of three, and partitions will happen</h2>
+</div>
+<div class="cols">
+<div class="card" style="--i:0"><h3>C · Consistency</h3><p class="txt">Every read receives the most recent write, or an error.</p></div>
+<div class="card" style="--i:1"><h3>A · Availability</h3><p class="txt">Every request receives a response, but it may not be the latest data.</p></div>
+<div class="card" style="--i:2"><h3>P · Partition tolerance</h3><p class="txt">The system keeps working when the network between nodes fails.</p></div>
+</div>
+<div class="cols two">
+<div class="card blue" style="--i:3"><h3>CP: consistent, may time out</h3><p class="txt">Wait for the partitioned node, or return an error. Choose when reads and writes must be atomic: payments, bank balances, inventory.</p></div>
+<div class="card blue" style="--i:4"><h3>AP: always answers, may be stale</h3><p class="txt">Return the best data available; sync later. Choose when eventual consistency is fine: feeds, likes, DNS.</p></div>
+</div>
+<p class="foot">Definitions from the primer’s “CAP theorem”. Examples on the bottom row are mine.</p>
+<aside>Networks aren’t reliable, so you must tolerate partitions. That makes the real choice CP or AP. In an interview, pick per feature: “The balance must be CP; the activity feed can be AP.”</aside>
+</section>

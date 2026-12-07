@@ -1,0 +1,19 @@
+<section id="proxy">
+<div class="head">
+<p class="eyebrow">03 · Topics · Reverse proxy</p>
+<h2>A reverse proxy is one public front door, useful even with one server</h2>
+</div>
+<div class="cols two" style="align-items:start">
+<div class="card" style="--i:0"><h3>What it adds</h3>
+<ul class="list">
+<li>Security: hides backend servers, blocks IPs, limits connections</li>
+<li>Flexibility: clients only see its IP, so you can change servers behind it</li>
+<li>SSL termination and compression</li>
+<li>Caching and serving static files</li>
+</ul></div>
+<div class="card blue" style="--i:1"><h3>Load balancer vs reverse proxy</h3><p class="txt">A load balancer is useful when you have many servers doing the same job.</p><p class="txt">A reverse proxy is useful even with one server.</p><p class="txt">NGINX and HAProxy can do both.</p></div>
+</div>
+<p class="lede">Downside: more complexity, and one proxy is itself a single point of failure.</p>
+<p class="foot">From the primer’s “Reverse proxy (web server)”.</p>
+<aside>In practice the two blur together: an application load balancer also terminates TLS and routes by path. In an interview, draw one box labelled “load balancer / reverse proxy” and list what it does for you.</aside>
+</section>

@@ -1,7 +1,7 @@
 <section id="cap">
 <div class="head">
-<p class="eyebrow">02 · CAP and consistency</p>
-<h2>Networks partition, so you choose consistency or availability</h2>
+<p class="eyebrow">02 · Consistency patterns</p>
+<h2>Three consistency patterns: how soon do copies of the data agree?</h2>
 </div>
 <div class="cols">
 <div class="card" style="--i:0"><h3>Weak</h3><p class="txt">After a write, reads may or may not see it. Best effort.</p><p class="txt">Fits: video calls, live games, memcached.</p><p class="aws">AWS: ElastiCache (Memcached)</p></div>

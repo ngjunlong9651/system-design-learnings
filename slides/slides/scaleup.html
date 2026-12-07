@@ -1,0 +1,13 @@
+<section id="scaleup">
+<div class="head">
+<p class="eyebrow">01 · Foundations · the lecture</p>
+<h2>Scale up with a bigger machine, or scale out with more machines</h2>
+</div>
+<div class="cols two">
+<div class="card" style="--i:0"><h3>Vertical scaling (scale up)</h3><p class="txt">Buy a bigger server: more CPU, RAM, disk.</p><p class="txt">+ Simple, no code changes.</p><p class="txt">− There is a ceiling, cost rises steeply, and it is still one point of failure.</p></div>
+<div class="card blue" style="--i:1"><h3>Horizontal scaling (scale out)</h3><p class="txt">Add more ordinary servers behind a load balancer.</p><p class="txt">+ Cheaper per unit, no ceiling, survives a server dying.</p><p class="txt">− Servers must be stateless, and databases and caches must handle more connections.</p></div>
+</div>
+<p class="callout">Say it: “I’ll scale the web tier horizontally behind a load balancer, which means keeping the servers stateless.”</p>
+<p class="foot">From the Harvard lecture topics and the primer’s “Horizontal scaling”.</p>
+<aside>The primer: scaling out using commodity machines is more cost efficient and gives higher availability than scaling up a single server. The catch is complexity: you clone servers, so they cannot keep sessions or files locally.</aside>
+</section>

@@ -1,0 +1,17 @@
+<section id="cachebasics">
+<div class="head">
+<p class="eyebrow">01 · Foundations · article part 3: caches</p>
+<h2>Keep hot data in memory so most reads never touch the database</h2>
+</div>
+<div class="flow">
+<div class="box" style="--i:0"><p class="t">App server</p></div><p class="arrow" style="font-size:28px">→ 1. check</p>
+<div class="box hot" style="--i:1"><p class="t">Cache (RAM)</p><p class="s">Redis, Memcached</p></div><p class="arrow" style="font-size:28px">→ 2. on a miss</p>
+<div class="box" style="--i:2"><p class="t">Database (disk)</p></div>
+</div>
+<div class="cols two">
+<div class="card" style="--i:3"><h3>Why it works</h3><p class="txt">Reading 1 MB from memory takes about 250 µs; from disk about 30 ms, over 100 times slower.</p></div>
+<div class="card blue" style="--i:4"><h3>Cache objects, not queries</h3><p class="txt">Store the finished object (a user profile, a rendered page). Cached queries are hard to invalidate when one row changes.</p></div>
+</div>
+<p class="foot">From “Scalability for Dummies, part 3: Cache” and the primer’s latency numbers. Detail on slides 24 and 25.</p>
+<aside>The cost of a cache is staleness: the cached copy can be out of date. Have one sentence ready: “I’d accept a few seconds of staleness for profiles, and delete the cache key whenever the profile is updated.”</aside>
+</section>

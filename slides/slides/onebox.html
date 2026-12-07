@@ -1,0 +1,19 @@
+<section id="onebox" class="dark">
+<div class="head">
+<p class="eyebrow">01 · Foundations · the lecture</p>
+<h2>Every system starts as one server, and one server eventually runs out</h2>
+</div>
+<div class="flow">
+<div class="box" style="--i:0"><p class="t">User</p></div><p class="arrow" style="color:#F2A774">→</p>
+<div class="box" style="--i:1"><p class="t">DNS</p><p class="s">name → IP</p></div><p class="arrow" style="color:#F2A774">→</p>
+<div class="box hot" style="--i:2"><p class="t">One server</p><p class="s">web + app + database + files</p></div>
+</div>
+<div class="cols">
+<div class="card" style="--i:3"><h3>It runs out of capacity</h3><p class="txt">CPU, memory or disk fills up as users grow.</p></div>
+<div class="card" style="--i:4"><h3>It is a single point of failure</h3><p class="txt">If it dies, everything is down.</p></div>
+<div class="card" style="--i:5"><h3>Everything competes</h3><p class="txt">The database and web server fight for the same resources.</p></div>
+</div>
+<p class="lede">The rest of system design is fixing these three problems, one at a time.</p>
+<p class="foot">Starting point of the Harvard scalability lecture and the primer’s “scaling on AWS” solution.</p>
+<aside>Always start a design here and grow it. Interviewers like seeing you reason from simple to complex rather than drawing twenty boxes at once. Each later slide is one fix to one of these three problems.</aside>
+</section>

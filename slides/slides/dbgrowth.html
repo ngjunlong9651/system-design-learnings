@@ -1,0 +1,14 @@
+<section id="dbgrowth">
+<div class="head">
+<p class="eyebrow">01 · Foundations · article part 2: databases</p>
+<h2>Once web servers scale out, the database becomes the bottleneck</h2>
+</div>
+<div class="cols">
+<div class="card" style="--i:0"><h3>Replicate</h3><p class="txt">One primary takes writes; copies (replicas) take reads. Most apps read far more than they write.</p></div>
+<div class="card" style="--i:1"><h3>Partition</h3><p class="txt">Split the data: by function (users, products) or by key (users A–M, N–Z). Each database handles less.</p></div>
+<div class="card blue" style="--i:2"><h3>Denormalize or go NoSQL</h3><p class="txt">Avoid expensive joins by storing data the way you read it, or use a store built to scale out.</p></div>
+</div>
+<p class="callout">Say it: “Reads are 10 to 1, so I’d add read replicas first, and only shard if writes outgrow one primary.”</p>
+<p class="foot">From “Scalability for Dummies, part 2: Database” and the lecture’s replication and partitioning topics. Detail on slides 21 to 23.</p>
+<aside>The order matters: tune and add replicas before partitioning, because partitioning makes joins and application logic harder. The primer’s database section goes deeper into each one later in the deck.</aside>
+</section>

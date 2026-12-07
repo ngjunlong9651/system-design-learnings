@@ -1,0 +1,17 @@
+<section id="asyncbasics">
+<div class="head">
+<p class="eyebrow">01 · Foundations · article part 4: asynchronism</p>
+<h2>Don’t make the user wait for slow work: do it ahead of time or later</h2>
+</div>
+<div class="cols two">
+<div class="card" style="--i:0"><h3>Do it ahead of time</h3><p class="txt">Pre-compute results that are expensive but predictable, for example render popular pages to static HTML every hour and serve them from a CDN.</p></div>
+<div class="card blue" style="--i:1"><h3>Do it later</h3><p class="txt">Put the job on a queue, reply “we’re working on it” at once, and let a worker finish it. The user is told when it is done.</p></div>
+</div>
+<div class="flow">
+<div class="box" style="--i:2"><p class="t">Web server</p><p class="s">accepts request</p></div><p class="arrow">→</p>
+<div class="box hot" style="--i:3"><p class="t">Queue</p><p class="s">jobs wait here</p></div><p class="arrow">→</p>
+<div class="box" style="--i:4"><p class="t">Workers</p><p class="s">resize, email, report</p></div>
+</div>
+<p class="foot">From “Scalability for Dummies, part 4: Asynchronism”. Detail on slide 26.</p>
+<aside>Example: uploading a photo. The upload returns quickly; making thumbnails happens on a worker that reads from the queue. If the queue grows, add workers. If work must be instant and cheap, a queue only adds delay.</aside>
+</section>

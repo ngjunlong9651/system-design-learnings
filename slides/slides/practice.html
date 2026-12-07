@@ -1,19 +1,18 @@
 <section id="practice">
 <div class="head">
-<p class="eyebrow">04 · Practice</p>
-<h2>Practise the frame on four problems, out loud, against a clock</h2>
+<p class="eyebrow">05 · Practice</p>
+<h2>The primer’s solved questions: do three, out loud, before reading its answer</h2>
 </div>
-<div class="cols four">
-<div class="card" style="--i:0"><h3>Pastebin / Bit.ly</h3><p class="txt">Warm-up. Hashing, SQL, caching.</p></div>
-<div class="card" style="--i:1"><h3>Scaling on AWS</h3><p class="txt">The bottleneck loop with real AWS services.</p></div>
-<div class="card" style="--i:2"><h3>Twitter timeline</h3><p class="txt">Fan-out on write vs read, caches, search.</p></div>
-<div class="card blue" style="--i:3"><h3>GenAI assistant</h3><p class="txt">RAG on AWS with access control and evals.</p></div>
-</div>
-<ul class="list">
-<li>45 minutes each: 8 requirements, 10 high level, 15 deep dive, 12 scale and trade-offs.</li>
-<li>Draw on a blank page first; compare with the primer’s solution after, not before.</li>
-<li>Use the Anki flashcards in the primer repo for the numbers and terms.</li>
-</ul>
-<p class="foot">Problems from the primer’s solutions list; the GenAI one is my addition. Primer: github.com/donnemartin/system-design-primer (CC BY 4.0).</p>
-<aside>Fits the study plan: classic design on Tuesday, GenAI on AWS on Wednesday, a mock on Thursday. After each run, write the one trade-off you forgot to mention.</aside>
+<table style="font-size:27px">
+<tr><th style="width:50%">Question</th><th style="width:30%">Teaches</th><th>Your order</th></tr>
+<tr><td>Design Pastebin (or Bit.ly)</td><td>Hashing, SQL, caching</td><td>1st (slide 34)</td></tr>
+<tr><td>Scale to millions of users on AWS</td><td>The whole scaling loop</td><td>2nd (slide 35)</td></tr>
+<tr><td>Twitter timeline and search</td><td>Fan-out, caches, search</td><td>3rd</td></tr>
+<tr><td>Web crawler</td><td>Queues, dedup, politeness</td><td>If time</td></tr>
+<tr><td>Amazon sales rank by category</td><td>Batch jobs, aggregation</td><td>If time</td></tr>
+<tr><td>Mint.com, social graph, key-value store</td><td>Data models, graphs, caching</td><td>If time</td></tr>
+</table>
+<p class="callout">Routine: 45 minutes on a blank page using the four steps, then read the primer’s solution and note what you missed.</p>
+<p class="foot">Questions from the primer’s “System design interview questions with solutions” (solutions/ folder in the repo).</p>
+<aside>Amazon’s sales rank question is a good one for an Amazon loop. The solutions live in the primer repo under solutions/system_design, each following the same four steps as slide 29.</aside>
 </section>

@@ -1,0 +1,18 @@
+<section id="replication">
+<div class="head">
+<p class="eyebrow">03 · Topics · Database 1: ACID and replication</p>
+<h2>Relational databases give you ACID; replication gives you more reads and a spare</h2>
+</div>
+<div class="cols four">
+<div class="card" style="--i:0"><h3>Atomicity</h3><p class="txt">A transaction is all or nothing.</p></div>
+<div class="card" style="--i:1"><h3>Consistency</h3><p class="txt">Each transaction moves the DB from one valid state to another.</p></div>
+<div class="card" style="--i:2"><h3>Isolation</h3><p class="txt">Concurrent transactions act as if run one by one.</p></div>
+<div class="card" style="--i:3"><h3>Durability</h3><p class="txt">Once committed, it stays.</p></div>
+</div>
+<div class="cols two">
+<div class="card blue" style="--i:4"><h3>Master-slave</h3><p class="txt">Master takes reads and writes; slaves copy writes and serve reads. If the master dies, run read-only until a slave is promoted.</p></div>
+<div class="card blue" style="--i:5"><h3>Master-master</h3><p class="txt">Both take writes and coordinate. Survives either dying, but needs write routing, risks conflicts and often loosens ACID or slows writes.</p></div>
+</div>
+<p class="foot">From the primer’s “Relational database management system”.</p>
+<aside>Both kinds: writes not yet copied can be lost if the master fails, and more replicas mean more replication lag. Replication lag means a user can write something and not see it on the next read if that read hits a replica. Fix: read your own writes from the master for a short time after writing.</aside>
+</section>
