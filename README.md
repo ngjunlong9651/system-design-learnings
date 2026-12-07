@@ -6,6 +6,7 @@ My study notes on system design, condensed from the [System Design Primer](https
 | File | What it covers |
 |---|---|
 | [notes/00-how-to-study.md](notes/00-how-to-study.md) | Start here: the primer's study guide, its five-step path, the scalability basics and a five-session plan |
+| [notes/explained-simply/](notes/explained-simply/) | Plain-language explainers with analogies: performance vs scalability, latency vs throughput, CAP, caching, asynchronism and pre-computing |
 | [notes/01-interview-frame.md](notes/01-interview-frame.md) | The four-step frame, the questions to ask first, timing |
 | [notes/02-numbers.md](notes/02-numbers.md) | Back-of-the-envelope conversions, latency numbers, availability nines |
 | [notes/03-building-blocks.md](notes/03-building-blocks.md) | CAP and consistency, availability patterns, DNS, CDN, load balancers, app layer, databases, caching, queues, communication, security |
@@ -17,7 +18,7 @@ My study notes on system design, condensed from the [System Design Primer](https
 A 36-slide study deck follows the primer's order: how to study, foundations from the scalability lecture and article, the trade-offs, each topic, how to approach the interview, and solved questions.
 
 ## How to use
-1. Start with `notes/00-how-to-study.md` and follow its five sessions.
+1. Start with `notes/00-how-to-study.md` and follow its five sessions. If a topic doesn't click, read its plain-language version in `notes/explained-simply/`.
 2. For each building block, say the definition, the trade-off and the AWS service out loud.
 3. Practise one worked design a day for 45 minutes on a blank page, then compare with the notes and the primer's solution.
 
